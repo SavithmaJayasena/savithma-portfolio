@@ -4,7 +4,7 @@ export default function Typewriter({ text, speed = 60, delay = 0 }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    // skip the animation for people who prefer reduced motion
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setCount(text.length);
       return;

@@ -43,18 +43,11 @@ export default function MyWork() {
     <section className="mywork" id="work">
       <h2 className="heading">Projects</h2>
 
-      <ul className="project-list" style={{ maxWidth: 'none' }}>
+      <ul className="project-list">
         {projects.map(({ name, stack, description, image, imageAlt, repository }) => (
           <li className="project" key={name}>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: '24px',
-              }}
-            >
-              <div style={{ flex: '1 1 320px', minWidth: 0 }}>
+            <div className="project-content">
+              <div className="project-copy">
                 <h3 className="project-title">{name}</h3>
                 <p className="project-desc">{description}</p>
                 <p className="project-stack">{stack}</p>
@@ -66,24 +59,15 @@ export default function MyWork() {
                   src={image}
                   alt={imageAlt}
                   loading="lazy"
-                  style={{
-                    display: 'block',
-                    width: 'min(100%, 280px)',
-                    height: 'auto',
-                    flexShrink: 0,
-                    margin: 0,
-                    borderRadius: '12px',
-                  }}
                 />
               )}
               {repository && (
                 <a
-                  className="hero-button"
+                  className="hero-button project-button"
                   href={repository}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View ${name} on GitHub`}
-                  style={{ padding: '10px 16px', fontSize: '1rem', whiteSpace: 'nowrap' }}
                 >
                   View on GitHub
                 </a>
